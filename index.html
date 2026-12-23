@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz 3er Cumple Mes, Alexa ♡</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <!-- Tipografías románticas y editoriales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de progreso sutil de lectura / recorrido -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Navegación por puntos lateral (desktop) -->
+  <nav class="chapter-dots" aria-label="Secciones de la página">
+    <button class="chapter-dot is-active" data-target="acto-portada" title="Inicio"></button>
+    <button class="chapter-dot" data-target="acto-mensajes" title="Primeros mensajes"></button>
+    <button class="chapter-dot" data-target="acto-primera-foto" title="Primera foto"></button>
+    <button class="chapter-dot" data-target="acto-contadores" title="Nuestro tiempo"></button>
+    <button class="chapter-dot" data-target="acto-sobre" title="Carta de amor"></button>
+  </nav>
+
+  <!-- =========================================================
+       ACTO 1 — CARTEL GIGANTE DE PORTADA
+       ========================================================= -->
+  <header id="acto-portada" class="hero">
+    <canvas id="heroCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="hero__eyebrow reveal-hero" id="heroEyebrow">
+        <span class="ornament-line"></span>
+        <span class="eyebrow-text">3 MESES JUNTOS · 23 DE DICIEMBRE</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="hero__title-top reveal-hero" id="heroLine1">FELIZ CUMPLE MES</span>
+        <span class="hero__title-main reveal-hero" id="heroLine2">AMOR DE MI VIDA</span>
+      </h1>
+
+      <div class="hero__heart-divider reveal-hero" aria-hidden="true">
+        <span class="hairline"></span>
+        <svg viewBox="0 0 24 24" class="mini-heart">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <span class="hairline"></span>
+      </div>
+
+      <p class="hero__subtitle reveal-hero" id="heroSubtitle">
+        Hice este pequeño rincón para recordarte todo lo que vivimos y lo mucho que te elijo cada día.
+      </p>
+
+      <button type="button" class="hero__cta reveal-hero" data-scroll-to="acto-mensajes">
+        <span id="heroScrollText">Deslizá para empezar</span>
+        <svg viewBox="0 0 24 24" class="cta-arrow" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         ACTO 2 — PRIMEROS MENSAJES JUNTOS
+         ========================================================= -->
+    <section id="acto-mensajes" class="story-section story-section--cream">
+      <div class="story-card reveal-slide">
+        <div class="story-card__banner">
+          <span class="story-card__eyebrow" id="msgEyebrow">Donde empezó nuestra historia</span>
+          <h2 class="story-card__title" id="msgTitle">Nuestros primeros mensajes</h2>
+          <span class="date-pill" id="msgDate">28 de julio de 2026 · 11:07 pm</span>
+        </div>
+
+        <div class="story-card__media story-card__media--chat">
+          <!-- Marco horizontal elegante para la captura real de Instagram -->
+          <div class="chat-shot-frame" id="msgFrame">
+            <div class="chat-shot-frame__bar" aria-hidden="true">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--gold"></span>
+              <span class="dot dot--green"></span>
+              <span class="chat-shot-frame__label">mi amorcito · @alexa_sna</span>
+            </div>
+            <img
+              id="msgRealImage"
+              class="chat-shot-frame__img"
+              src="assets/primeros-mensajes.jpg"
+              alt="Captura de nuestros primeros mensajes juntos el 28 de julio de 2026"
+              loading="lazy"
+            />
+            <div id="msgPlaceholder" class="chat-preview is-hidden">
+              <div class="chat-preview__bubbles" id="msgPreviewBubbles"></div>
+              <button type="button" class="upload-pill" id="quickUploadMsgBtn">
+                <span>Cargar captura de nuestros mensajes</span>
+              </button>
+              <input type="file" id="quickUploadMsgInput" accept="image/*" hidden />
+            </div>
+          </div>
+        </div>
+
+        <p class="story-card__note" id="msgNote">
+          Quién diría que esos primeros mensajes se iban a convertir en mi lugar favorito del mundo.
+        </p>
+
+        <button type="button" class="next-cue" data-scroll-to="acto-primera-foto" aria-label="Ir a nuestra primera foto">
+          <span>Siguiente recuerdo</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACTO 3 — NUESTRA PRIMERA FOTO JUNTOS
+         ========================================================= -->
+    <section id="acto-primera-foto" class="story-section story-section--blush">
+      <div class="story-card story-card--reverse reveal-slide">
+        <div class="story-card__banner">
+          <span class="story-card__eyebrow" id="firstPhotoEyebrow">Un recuerdo grabado para siempre</span>
+          <h2 class="story-card__title" id="firstPhotoTitle">Nuestra primera foto juntos</h2>
+          <span class="date-pill" id="firstPhotoDate">21 de septiembre de 2026</span>
+        </div>
+
+        <div class="story-card__media">
+          <figure class="polaroid-frame" id="firstPhotoTrigger" title="Tocá para ver en grande">
+            <div class="polaroid-frame__tape" aria-hidden="true"></div>
+            <div class="polaroid-frame__img-wrap">
+              <img
+                id="firstPhotoImg"
+                alt="Nuestra primera foto juntos"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="polaroid-frame__caption" id="firstPhotoCaption">
+              Desde ese momento ya no quise soltarte
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="story-card__note" id="firstPhotoNote">
+          Mirarte en esa foto me sigue sacando la misma sonrisa que ese día.
+        </p>
+
+        <button type="button" class="next-cue" data-scroll-to="acto-contadores" aria-label="Ir a los contadores">
+          <span>Mirar nuestro tiempo</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACTO 4 — LOS TRES CONTADORES EN VIVO
+         ========================================================= -->
+    <section id="acto-contadores" class="counters-section">
+      <canvas id="countersCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+      <div class="counters-wrapper">
+        <div class="counters-header reveal-slide">
+          <span class="counters-header__script">Nuestro reloj</span>
+          <h2 class="counters-header__title" id="countersTitle">Cada segundo a tu lado vale una vida</h2>
+          <p class="counters-header__sub" id="countersSub">El tiempo pasa distinto cuando es con vos</p>
+        </div>
+
+        <div class="counters-stack">
+          <!-- Contador 1: Nos hablamos hace tanto -->
+          <article class="counter-card counter-card--featured reveal-slide" data-counter-key="nosHablamos">
+            <div class="counter-card__head">
+              <span class="counter-card__badge">01 · El inicio</span>
+              <h3 class="counter-card__title" id="c1Title">Nos hablamos hace tanto</h3>
+              <p class="counter-card__sub" id="c1Sub">Desde ese primer mensaje que cambió todo</p>
+            </div>
+            <div class="clock-grid">
+              <div class="clock-unit">
+                <span class="clock-unit__value" id="c1Hours">00</span>
+                <span class="clock-unit__label">Horas</span>
+              </div>
+              <span class="clock-sep" aria-hidden="true">:</span>
+              <div class="clock-unit">
+                <span class="clock-unit__value" id="c1Minutes">00</span>
+                <span class="clock-unit__label">Minutos</span>
+              </div>
+              <span class="clock-sep" aria-hidden="true">:</span>
+              <div class="clock-unit">
+                <span class="clock-unit__value is-seconds" id="c1Seconds">00</span>
+                <span class="clock-unit__label">Segundos</span>
+              </div>
+            </div>
+            <div class="days-highlight">
+              <span class="days-highlight__number" id="c1Days">0</span>
+              <span class="days-highlight__word" id="c1DaysWord">días</span>
+              <span class="days-highlight__date" id="c1DateLabel">desde el 28 de julio de 2026 · 11:07 pm</span>
+            </div>
+          </article>
+
+          <!-- Contador 2: Primer día que nos vimos -->
+          <article class="counter-card reveal-slide" data-counter-key="primerDiaVimos">
+            <div class="counter-card__head">
+              <span class="counter-card__badge">02 · La primera mirada</span>
+              <h3 class="counter-card__title" id="c2Title">Desde el primer día que nos vimos</h3>
+              <p class="counter-card__sub" id="c2Sub">Cuando por fin te tuve frente a mí</p>
+            </div>
+            <div class="clock-grid">
+              <div class="clock-unit">
+                <span class="clock-unit__value" id="c2Hours">00</span>
+                <span class="clock-unit__label">Horas</span>
+              </div>
+              <span class="clock-sep" aria-hidden="true">:</span>
+              <div class="clock-unit">
+                <span class="clock-unit__value" id="c2Minutes">00</span>
+                <span class="clock-unit__label">Minutos</span>
+              </div>
+              <span class="clock-sep" aria-hidden="true">:</span>
+              <div class="clock-unit">
+                <span class="clock-unit__value is-seconds" id="c2Seconds">00</span>
+                <span class="clock-unit__label">Segundos</span>
+              </div>
+            </div>
+            <div class="days-highlight">
+              <span class="days-highlight__number" id="c2Days">0</span>
+              <span class="days-highlight__word" id="c2DaysWord">días</span>
+              <span class="days-highlight__date" id="c2DateLabel">desde el 30 de julio de 2026 · 16:00 hs</span>
+            </div>
+          </article>
+
+          <!-- Contador 3: Desde que estamos juntos -->
+          <article class="counter-card counter-card--rose reveal-slide" data-counter-key="estamosJuntos">
+            <div class="counter-card__head">
+              <span class="counter-card__badge">03 · Nosotros</span>
+              <h3 class="counter-card__title" id="c3Title">Desde que estamos juntos</h3>
+              <p class="counter-card__sub" id="c3Sub">Hoy celebramos 3 meses eligiéndonos ♥</p>
+            </div>
+            <div class="clock-grid">
+              <div class="clock-unit">
+                <span class="clock-unit__value" id="c3Hours">00</span>
+                <span class="clock-unit__label">Horas</span>
+              </div>
+              <span class="clock-sep" aria-hidden="true">:</span>
+              <div class="clock-unit">
+                <span class="clock-unit__value" id="c3Minutes">00</span>
+                <span class="clock-unit__label">Minutos</span>
+              </div>
+              <span class="clock-sep" aria-hidden="true">:</span>
+              <div class="clock-unit">
+                <span class="clock-unit__value is-seconds" id="c3Seconds">00</span>
+                <span class="clock-unit__label">Segundos</span>
+              </div>
+            </div>
+            <div class="days-highlight">
+              <span class="days-highlight__number" id="c3Days">0</span>
+              <span class="days-highlight__word" id="c3DaysWord">días</span>
+              <span class="days-highlight__date" id="c3DateLabel">desde el 23 de septiembre de 2026 · 09:00 hs</span>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="next-cue next-cue--light" data-scroll-to="acto-sobre">
+          <span>Te dejé una carta abajo</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACTO 5 — SOBRE INTERACTIVO ("TOCA PARA ABRIR")
+         ========================================================= -->
+    <section id="acto-sobre" class="envelope-section">
+      <div class="envelope-stage reveal-slide" id="envelopeStage">
+        <span class="envelope-stage__eyebrow" id="envEyebrow">Tengo algo para decirte</span>
+        <h2 class="envelope-stage__title" id="envTitle">TOCA PARA ABRIR</h2>
+        <p class="envelope-stage__sub" id="envSub">Guardé algunas palabras y nuestros recuerdos adentro</p>
+
+        <button
+          type="button"
+          class="envelope-btn"
+          id="openEnvelopeBtn"
+          aria-label="Tocar para abrir la carta de amor"
+        >
+          <div class="envelope" id="envelopeVisual">
+            <div class="envelope__shadow"></div>
+            <div class="envelope__back"></div>
+            <div class="envelope__letter-peek">
+              <span class="peek-line peek-line--short"></span>
+              <span class="peek-line"></span>
+              <span class="peek-line"></span>
+              <span class="peek-heart">♡</span>
+            </div>
+            <div class="envelope__left"></div>
+            <div class="envelope__right"></div>
+            <div class="envelope__bottom"></div>
+            <div class="envelope__flap"></div>
+            <div class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="wax-seal__heart">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+          </div>
+          <span class="envelope-hint">
+            <span class="envelope-hint__pulse"></span>
+            Toca el sello de corazón
+          </span>
+        </button>
+
+        <div class="envelope-meta">
+          <span id="envRecipient">Para Alexa, amor de mi vida</span>
+          <span>·</span>
+          <span id="memoriesCountBadge">44 fotos adentro</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL INMERSIVO: CARTA + RECUERDOS (FOTOS Y VIDEOS EN VIVO)
+       ========================================================= -->
+  <div id="letterOverlay" class="letter-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Carta de amor">
+    <!-- Fondo borroso dinámico con la foto/video actual -->
+    <div class="letter-overlay__backdrop" id="letterBackdrop"></div>
+    <div class="letter-overlay__vignette"></div>
+
+    <div class="letter-experience">
+      <!-- Panel izquierdo/superior: Carta escrita -->
+      <article class="letter-paper" id="letterPaper">
+        <div class="letter-paper__top-bar">
+          <span class="letter-paper__date" id="letterDate">19 de diciembre de 2026</span>
+          <button type="button" class="icon-close-btn" id="topCloseLetterBtn" title="Cerrar la carta y ver el final" aria-label="Cerrar la carta">
+            ×
+          </button>
+        </div>
+
+        <div class="letter-paper__scroll" id="letterScrollArea">
+          <p class="letter-paper__salutation" id="letterSalutation">Mi amor,</p>
+          <div id="letterParagraphs" class="letter-paper__body"></div>
+          <p class="letter-paper__signature" id="letterSignature">Con todo mi amor, siempre tuyo ♡</p>
+
+          <div class="letter-paper__actions">
+            <button type="button" class="btn-close-letter" id="closeLetterBtn">
+              <span>Cerrar la carta</span>
+              <span aria-hidden="true">♡</span>
+            </button>
+            <button type="button" class="btn-gallery-link" id="openGalleryBtn">
+              Ver nuestras mejores fotos (<span id="galleryBtnCount">44</span>)
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Panel derecho/inferior: Recuerdos (imágenes y videos) pasando en vivo -->
+      <aside class="memory-cinema" aria-label="Nuestros recuerdos en fotos y videos">
+        <div class="memory-cinema__stage" id="memoryStage">
+          <!-- Las diapositivas de imagen / video se inyectan dinámicamente -->
+          <div class="memory-cinema__progress">
+            <div class="memory-cinema__progress-fill" id="slideProgressFill"></div>
+          </div>
+          <div class="memory-cinema__caption">
+            <span class="memory-cinema__type" id="slideTypeBadge">Foto</span>
+            <span class="memory-cinema__date" id="slideDateLabel"></span>
+          </div>
+        </div>
+
+        <div class="memory-cinema__controls">
+          <button type="button" class="ctrl-btn" id="prevSlideBtn" title="Anterior" aria-label="Recuerdo anterior">
+            ‹
+          </button>
+          <button type="button" class="ctrl-btn ctrl-btn--main" id="togglePlayBtn" title="Pausar o reanudar" aria-label="Pausar presentación">
+            ❚❚
+          </button>
+          <button type="button" class="ctrl-btn" id="nextSlideBtn" title="Siguiente" aria-label="Siguiente foto">
+            ›
+          </button>
+          <span class="ctrl-counter" id="slideCounter">1 / 44</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACTO 6 — CIERRE FINAL: "TE ELIJO DESDE EL DÍA... HASTA EL ∞"
+       ========================================================= -->
+  <section id="infinityOverlay" class="infinity-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mensaje final">
+    <canvas id="starsCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <div class="infinity-content">
+      <p class="inf-step inf-step--1" id="infLine1">Te elijo desde el día</p>
+      <p class="inf-step inf-step--2 inf-date" id="infDate">23 de septiembre de 2026</p>
+      <p class="inf-step inf-step--3" id="infLine2">y te voy a elegir hasta el día</p>
+
+      <div class="inf-step inf-step--4 infinity-symbol-wrap" aria-label="Infinito">
+        <svg viewBox="0 0 360 150" class="infinity-svg" role="img" aria-label="Símbolo de infinito">
+          <defs>
+            <linearGradient id="goldInfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f7dce2" />
+              <stop offset="50%" stop-color="#e9c487" />
+              <stop offset="100%" stop-color="#f4b3c2" />
+            </linearGradient>
+            <filter id="infGlow" x="-30%" y="-40%" width="160%" height="180%">
+              <feGaussianBlur stdDeviation="6" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Trazo base suave -->
+          <path
+            class="inf-path-bg"
+            d="M180,75 C140,20 50,20 50,75 C50,130 140,130 180,75 C220,20 310,20 310,75 C310,130 220,130 180,75 Z"
+          />
+          <!-- Trazo luminoso que se dibuja -->
+          <path
+            class="inf-path-draw"
+            id="infPathDraw"
+            d="M180,75 C140,20 50,20 50,75 C50,130 140,130 180,75 C220,20 310,20 310,75 C310,130 220,130 180,75 Z"
+          />
+          <!-- Chispa que recorre el infinito eternamente -->
+          <circle r="5" fill="#fff6e0" filter="url(#infGlow)" class="inf-spark">
+            <animateMotion
+              dur="5.2s"
+              repeatCount="indefinite"
+              path="M180,75 C140,20 50,20 50,75 C50,130 140,130 180,75 C220,20 310,20 310,75 C310,130 220,130 180,75 Z"
+            />
+          </circle>
+        </svg>
+      </div>
+
+      <p class="inf-step inf-step--5 inf-script" id="infPhrase">Hasta el infinito… y un poco más allá.</p>
+      <p class="inf-step inf-step--6 inf-farewell" id="infFarewell">Feliz 3er cumple mes, amor de mi vida ♡</p>
+
+      <div class="inf-step inf-step--7 inf-actions">
+        <button type="button" class="inf-btn" id="reopenLetterBtn">Volver a abrir la carta</button>
+        <button type="button" class="inf-btn inf-btn--ghost" id="backToTopBtn">Volver al inicio</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GALERÍA COMPLETA Y VISOR EN PANTALLA COMPLETA
+       ========================================================= -->
+  <div id="galleryModal" class="gallery-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Todos nuestros recuerdos">
+    <div class="gallery-modal__header">
+      <div>
+        <h2>Nuestras mejores fotos</h2>
+        <p id="gallerySubtitle">44 fotos juntos</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeGalleryBtn" aria-label="Cerrar galería">×</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+
+  <!-- Lightbox para ver una foto o video en grande -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox__close" id="lightboxCloseBtn" aria-label="Cerrar vista">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrevBtn" aria-label="Anterior">‹</button>
+    <div class="lightbox__stage" id="lightboxStage"></div>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNextBtn" aria-label="Siguiente">›</button>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- =========================================================
+       REPRODUCTOR FLOTANTE: "THOSE EYES" — NEW WEST
+       ========================================================= -->
+  <div class="music-widget" id="musicWidget" aria-label="Música de fondo: Those Eyes de New West">
+    <button type="button" class="music-toggle" id="musicToggleBtn" aria-expanded="false">
+      <span class="music-toggle__bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="music-toggle__label">
+        <strong id="musicTitle">Those Eyes</strong>
+        <small id="musicArtist">New West</small>
+      </span>
+      <span class="music-toggle__action" id="musicActionText">♫</span>
+    </button>
+
+    <div class="music-drawer" id="musicDrawer">
+      <iframe
+        id="spotifyEmbedFrame"
+        title="Those Eyes - New West en Spotify"
+        style="border-radius: 12px"
+        src="https://open.spotify.com/embed/track/50x1Ic8CaXkYNvjmxe3WXy?utm_source=generator&theme=0"
+        width="100%"
+        height="80"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+      <audio id="localAudioPlayer" preload="metadata" loop></audio>
+      <div class="music-local-controls is-hidden" id="localAudioControls">
+        <button type="button" class="music-local-btn" id="localAudioToggle">❚❚ Pausar</button>
+        <span class="music-local-hint">Reproduciendo audio local</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BOTÓN DISCRETO + PANEL PARA PERSONALIZAR FECHAS / FOTOS / CARTA
+       ========================================================= -->
+  <button
+    type="button"
+    class="fab-edit"
+    id="openEditorBtn"
+    title="Personalizar fechas, fotos o carta"
+    aria-label="Personalizar página"
+  >
+    ✎
+  </button>
+
+  <div id="editorModal" class="editor-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Personalizar página">
+    <div class="editor-panel">
+      <div class="editor-panel__head">
+        <h3>Personalizar tu regalo</h3>
+        <button type="button" class="icon-close-btn" id="closeEditorBtn" aria-label="Cerrar editor">×</button>
+      </div>
+      <p class="editor-hint">
+        Los cambios se guardan automáticamente en este navegador. También podés editar <code>config.js</code> si querés compartir la carpeta lista.
+      </p>
+
+      <form id="editorForm" class="editor-form">
+        <div class="editor-group">
+          <label for="edDateChat">Fecha y hora: Nos hablamos hace tanto</label>
+          <input type="datetime-local" id="edDateChat" />
+        </div>
+        <div class="editor-group">
+          <label for="edDateMet">Fecha y hora: Primer día que nos vimos</label>
+          <input type="datetime-local" id="edDateMet" />
+        </div>
+        <div class="editor-group">
+          <label for="edDateTogether">Fecha y hora: Desde que estamos juntos</label>
+          <input type="datetime-local" id="edDateTogether" />
+        </div>
+
+        <div class="editor-group">
+          <label for="edUploadMsg">Imagen de "Primeros mensajes"</label>
+          <input type="file" id="edUploadMsg" accept="image/*" />
+        </div>
+        <div class="editor-group">
+          <label for="edUploadFirstPhoto">Cambiar "Primera foto juntos"</label>
+          <input type="file" id="edUploadFirstPhoto" accept="image/*" />
+        </div>
+
+        <div class="editor-group">
+          <label for="edSalutation">Saludo de la carta</label>
+          <input type="text" id="edSalutation" />
+        </div>
+        <div class="editor-group">
+          <label for="edLetter">Texto de la carta (separá párrafos con línea en blanco)</label>
+          <textarea id="edLetter" rows="7"></textarea>
+        </div>
+        <div class="editor-group">
+          <label for="edSignature">Firma de la carta</label>
+          <input type="text" id="edSignature" />
+        </div>
+
+        <div class="editor-actions">
+          <button type="submit" class="btn-save">Guardar cambios</button>
+          <button type="button" class="btn-reset" id="resetEditorBtn">Restaurar original</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="media.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
